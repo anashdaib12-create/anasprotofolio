@@ -406,16 +406,19 @@ ul { list-style: none; margin: 0; padding: 0; }
 .portrait {
   --crop: .5;                      /* part of the photo shown: head → upper/mid-thigh (half of its height) */
   position: relative; height: 100%; width: 100%;
-  overflow: hidden;
+  overflow: hidden; container-type: size;
   /* soft fade only at the bottom (thighs), far away from the face */
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  /* and a soft fade at both sides, where the shoulders run out of the frame */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
   will-change: transform;
 }
-.portrait__frame {                 /* exactly the size of the whole image, anchored at the top */
-  position: absolute; top: 0; left: 50%;
-  height: calc(100% / var(--crop));
-  aspect-ratio: 537 / 1668;
+.portrait__frame {                 /* head and shoulders, as tall as the hero allows, standing on the bottom */
+  position: absolute; bottom: 0; left: 50%;
+  width: min(120cqw, 100cqh * 1167 / 924);   /* fills the height; the shoulders may run a little past the sides */
+  aspect-ratio: 1167 / 924;
   transform: translateX(-50%);
   touch-action: none;              /* a finger on the photo paints instead of scrolling */
   -webkit-user-select: none; user-select: none;

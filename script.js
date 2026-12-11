@@ -631,12 +631,8 @@ var CONTACT = {
       { title: 'Rekya', textKey: 'work.rekya', link: 'https://rekya.vercel.app/',
         shot: 'images/projects/rekya.webp', w: 1600, h: 900 }
     ],
-    // Photographer — my films. Each film: video file + its own thumbnail (poster), in this exact order.
-    photo: [
-      { kind: 'film', titleKey: 'film.expats', subKey: 'film.part1', video: 'media/expats-part-1.mp4', poster: 'images/films/expats-part-1.webp' },
-      { kind: 'film', titleKey: 'film.expats', subKey: 'film.part2', video: 'media/expats-part-2.mp4', poster: 'images/films/expats-part-2.webp' },
-      { kind: 'soon', titleKey: 'film.upcoming', subKey: 'film.soon' }
-    ],
+    // Photographer — no films for now: the room shows a short note instead (room.photoNote)
+    photo: [],
     video: [],
     community: []
   };
@@ -827,6 +823,9 @@ var CONTACT = {
           '<ul class="door-info__list room__points">';
         d.details.forEach(function (it) { html += '<li><strong>' + esc(it[0]) + '</strong>' + esc(it[1]) + '</li>'; });
         html += '</ul></div>';
+      } else if (key === 'photo') {
+        // Photographer: something new is coming; for now the focus is on websites
+        html = '<p class="room__note" data-rin style="--i:5">' + esc(t('room.photoNote')) + '</p>';
       } else if (key === 'video') {
         // Video Editor: no placeholder cards, just a short note
         html = '<p class="room__note" data-rin style="--i:5">' + esc(t('room.videoNote')) + '</p>';
