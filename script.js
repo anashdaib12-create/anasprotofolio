@@ -621,7 +621,7 @@ var CONTACT = {
      image = path inside images/ (e.g. 'images/projects/site-1.jpg'), link is optional.
      While a list is empty, the room shows elegant empty slots. */
   var PROJECTS = {
-    // Website Developer — one cover image per project, in this exact order.
+    // Website Developer — the only door now; every project lives here. Top 3 first, then the newer ones.
     // fit: 'contain' shows the whole image (used for the square one) over a soft blurred copy of itself.
     web: [
       { title: 'Shaheen Money', textKey: 'work.shaheen', link: 'https://shaheen-money.vercel.app/',
@@ -629,7 +629,15 @@ var CONTACT = {
       { title: 'Hamada', textKey: 'work.hamada', link: 'https://hamada-beta.vercel.app/',
         shot: 'images/projects/hamada.webp', w: 1600, h: 900 },
       { title: 'Rekya', textKey: 'work.rekya', link: 'https://rekya.vercel.app/',
-        shot: 'images/projects/rekya.webp', w: 1600, h: 900 }
+        shot: 'images/projects/rekya.webp', w: 1600, h: 900 },
+      { title: 'VODA', textKey: 'work.voda', link: 'https://voda-virid.vercel.app/',
+        shot: 'images/projects/voda.webp', w: 1600, h: 900 },
+      { title: 'Address Coffee', textKey: 'work.address', link: 'https://peach-five-75.vercel.app/',
+        shot: 'images/projects/address-coffee.webp', w: 1600, h: 900 },
+      { title: 'Ahmad Alshawabkeh', textKey: 'work.ahmadDoors', link: 'https://ahmadprotofolio.vercel.app/',
+        shot: 'images/projects/ahmad-doors.webp', w: 1600, h: 900 },
+      { title: 'Ahmad — Portfolio', textKey: 'work.ahmadPortfolio', link: 'https://ahmadprotofolio2.vercel.app/',
+        shot: 'images/projects/ahmad-portfolio.webp', w: 1600, h: 900 }
     ],
     // Photographer — no films for now: the room shows a short note instead (room.photoNote)
     photo: [],
